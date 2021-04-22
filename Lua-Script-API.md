@@ -1,5 +1,3 @@
-# Lua Script API
-
 ## What's New
 
 - All game classes are directly accessible by name. For example, `entEntityId`, `PlayerPuppet`.
