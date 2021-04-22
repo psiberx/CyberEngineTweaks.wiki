@@ -1,5 +1,3 @@
-# VS Code Support
-
 ![CET Lua in VS Code](https://siberx.dev/cp2077-cet-dev/cet-vscode-demo-115.gif)
 
 ## Installation
