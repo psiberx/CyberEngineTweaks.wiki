@@ -20,7 +20,7 @@ When it's done the code assistance will be more responsive.
 
 ## Features
 
-- Code completion for all built-in Cyber Engine Tweaks and game types and functions
+- Code completion for all built-in Cyber Engine Tweaks and game types and functions (except ImGui)
 - Type resolving for `Game.GetScriptableSystemsContainer():Get("Type")` and `NewObject("Type")` 
 - Contextual suggestions for defaults and predefined sets of values
 
@@ -52,3 +52,6 @@ local puppet
 
 ![Generic Resolving](https://siberx.dev/cp2077-cet-dev/cet-vscode-generic.png)
 
+## TODO
+
+- Add ImGui definitions to the lib
