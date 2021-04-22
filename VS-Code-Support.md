@@ -10,7 +10,7 @@
         "Lua.runtime.version": "LuaJIT",
         "Lua.workspace.preloadFileSize": 15360,
         "Lua.workspace.library": [
-            "c:\\\\path\\\\to\\\\cet-lua-lib"
+            "c:\\path\\to\\cet-lua-lib"
         ]
     }
     ```
