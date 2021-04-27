@@ -18,10 +18,9 @@ There are no breaking changes. All existing mods should work on the new version 
 The new API allows code that is also valid redscript or very close to its redscript counterpart. 
 Thus, it simplifies the research and the transition to / from the redscript. 
 
-For example, next lines looks exactly the same in Lua and in the redscript:
+For example, this line looks exactly the same in Lua and in the redscript:
 ```lua
 RPGManager.CreateStatModifier(gamedataStatType.BaseDamage, gameStatModifierType.Additive, 50)
-TimeDilationHelper.SetTimeDilationWithProfile(this.GetPlayer(), "radialMenu", false)
 ```
 
 ## Examples
