@@ -7,6 +7,7 @@
 - A constructor can take properties to create and initialize an object in a single statement. For example, `EntityID.new({ hash = 12345 })`.
 - Static methods are accessible from classes using the dot. For example, `ScriptedPuppet.IsDefeated(npc)`.
 - A static method can be called from an instance if the first parameter is of the same type. For example, `vec4:Length()` instead of `Vector4.Length(vec4)`.
+- Overloaded function can be called without specifying the full name with parameter types. 
 - An object can be constructed implicitly by passing table of properties to the function. For example, `Game.FindEntityByID({ hash = 12345 })`.
 
 ## Backward Compatibility
