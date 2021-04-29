@@ -4,11 +4,11 @@
 - All game enums are directly accessible by name. For example, `gamedataStatType.BaseDamage`, `gameGameVersion.Current`.
 - Classes can also be accessed by their aliases from redscript. For example, `gameweaponObject` can be used as `WeaponObject`.
 - Classes have the conventional `.new()` constructor. For example, `MappinData.new()`.
-- A constructor can take properties to create and initialize an object in a single statement. For example, `EntityID.new({ hash = 12345 })`.
+- A constructor can take an array of properties to create and initialize an object in a single statement. For example, `EntityID.new({ hash = 12345 })`.
 - Static methods are accessible from classes using the dot. For example, `ScriptedPuppet.IsDefeated(npc)`.
 - A static method can be called from an instance if the first parameter is of the same type. For example, `vec4:Length()` instead of `Vector4.Length(vec4)`.
-- Overloaded function can be called without specifying the full name with parameter types. 
-- An object can be constructed implicitly by passing table of properties to the function. For example, `Game.FindEntityByID({ hash = 12345 })`.
+- The overloaded function is resolved based on passed parameters when called by its short name. For example, `StatusEffectHelper.HasStatusEffect(target, gamedataStatusEffectType.Overheat)`.
+- An object can be constructed implicitly by passing table of properties. For example, `Game.FindEntityByID({ hash = 12345 })`.
 
 ## Backward Compatibility
 
@@ -26,7 +26,7 @@ RPGManager.CreateStatModifier(gamedataStatType.BaseDamage, gameStatModifierType.
 
 ## Examples
 
-#### Consctructing objects
+#### Constructing objects
 
 Current API:
 
@@ -56,7 +56,7 @@ local mappinData = MappinData.new({
 })
 ```
 
-#### Implicit consctructor
+#### Implicit constructor
 
 Current API:
 
@@ -121,22 +121,20 @@ Current API:
 
 ```lua
 print(Enum.new('gameGameVersion', 'Current') == Enum.new('gameGameVersion', 'CP77_GoldMaster'))
-print(Enum.new('gameGameVersion', 'Current') == Enum.new('gameGameVersion', 'CP77_Patch_1_2_Hotfix1'))
+print(Enum.new('gameGameVersion', 'Current') == Enum.new('gameGameVersion', 'CP77_Patch_1_2_Hotfix2'))
 ```
 
 New API:
 
 ```lua
 print(gameGameVersion.Current == gameGameVersion.CP77_GoldMaster)
-print(gameGameVersion.Current == gameGameVersion.CP77_Patch_1_2_Hotfix1)
+print(gameGameVersion.Current == gameGameVersion.CP77_Patch_1_2_Hotfix2)
 ```
 
 ## IDE Support
 
 - [VS Code](https://github.com/psiberx/CyberEngineTweaks/wiki/VS-Code-Support)
 
-## WIP
+## Additional notes
 
-- Resolving overloads by the short name of the function is not yet available. If overloaded function is called by short name then the first overload will be used.
-- Not every static method can be called from instance right now.
-- The implicit table to object conversion is not implemented for `Vector3`, `Vector4`, `EulerAngles`, `Quaternion`.
+- The implicit table to object conversion is not available for `Vector3`, `Vector4`, `EulerAngles`, `Quaternion`, `TweakDBID`, `ItemID`.
