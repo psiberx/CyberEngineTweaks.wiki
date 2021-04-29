@@ -8,7 +8,7 @@
 - Static methods are accessible from classes using the dot. For example, `ScriptedPuppet.IsDefeated(npc)`.
 - A static method can be called from an instance if the first parameter is of the same type. For example, `vec4:Length()` instead of `Vector4.Length(vec4)`.
 - The overloaded function is resolved based on passed parameters when called by its short name. For example, `StatusEffectHelper.HasStatusEffect(target, gamedataStatusEffectType.Overheat)`.
-- An object can be constructed implicitly by passing table of properties. For example, `Game.FindEntityByID({ hash = 1 })`.
+- An object can be constructed implicitly by passing array of properties. For example, `Game.FindEntityByID({ hash = 1 })`.
 
 ## Backward Compatibility
 
