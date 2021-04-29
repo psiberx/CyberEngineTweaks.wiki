@@ -2,7 +2,7 @@
 
 - All game classes are directly accessible by name. For example, `entEntityId`, `PlayerPuppet`.
 - All game enums are directly accessible by name. For example, `gamedataStatType.BaseDamage`, `gameGameVersion.Current`.
-- Classes can also be accessed by their aliases from redscript. For example, `gameweaponObject` can be used as `WeaponObject`.
+- Classes can also be accessed by their aliases from redscript. For example, `WeaponObject` instead of `gameweaponObject`.
 - Classes have the conventional `.new()` constructor. For example, `MappinData.new()`.
 - A constructor can take an array of properties to create and initialize an object in a single statement. For example, `EntityID.new({ hash = 12345 })`.
 - Static methods are accessible from classes using the dot. For example, `ScriptedPuppet.IsDefeated(npc)`.
