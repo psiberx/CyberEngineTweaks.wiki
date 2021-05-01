@@ -11,7 +11,7 @@
 - An object can be constructed implicitly by passing array of properties. For example, `Game.FindEntityByID({ hash = 1 })`.
 - Added `Game.GetSystemRequestsHandler()` alias as an alternative to singleton version.
 
-## Other changes and fixes
+## Changes and fixes
 - The `GetMod()` is only available after `onInit` as there is no guarantee that the required mod will be loaded before this event.
 - Types and functions that rely on RTTI are only available after `onInit` event to prevent some unwanted crashes and unexpected behavior.
 - Optional function parameters are required now to prevent more unexpected crashes. 
