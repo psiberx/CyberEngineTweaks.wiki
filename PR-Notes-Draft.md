@@ -9,7 +9,7 @@
 - A static method can be called from an instance if the first parameter is of the same type. For example, `vec4:Length()` instead of `Vector4.Length(vec4)`.
 - The overloaded function is resolved based on passed parameters when called by its short name. For example, `StatusEffectHelper.HasStatusEffect(target, gamedataStatusEffectType.Overheat)`.
 - An object can be constructed implicitly by passing array of properties. For example, `Game.FindEntityByID({ hash = 1 })`.
-- Added `Game.GetSystemRequestsHandler()` alias as an alternative to singleton version.
+- New `Game.GetSystemRequestsHandler()` alias as an alternative to singleton version.
 
 ## Changes and fixes
 - The `GetMod()` is only available after `onInit` as there is no guarantee that the required mod will be loaded before this event.
