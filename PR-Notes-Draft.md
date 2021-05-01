@@ -18,6 +18,7 @@
   * Passing nulls for optional parameters was causing a lot of crashes. Users are forced to pass an actual value anyway. So it's better to require the value explicitly until optional parameters are fully implemented.
 - Fixed `DumpType("Type")` returning empty result.
 - Fixed crash when accessing properties of invalid `Enum`, eg. `Enum.new('', '').value`.
+- Fixed crash when setting an incompatible value for an object property.
 - Fixed crash when calling function with out parameters of `Enum`, `CName` or `TweakDBID` type.
 - Fixed memory leaks when passing strong or weak references to the function. 
   * Each function call incremented ref count by one permanently.
