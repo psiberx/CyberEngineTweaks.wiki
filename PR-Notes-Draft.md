@@ -19,12 +19,12 @@
 - Fixed `DumpType("Type")` returning empty result.
 - Fixed crash when accessing properties of invalid `Enum`, eg. `Enum.new('', '').value`.
 - Fixed crash when calling function with out parameters of `Enum`, `CName` or `TweakDBID` type.
-- Fixed memory leaks when creating new objects.
 - Fixed memory leaks when passing strong or weak references to the function. 
   * Each function call incremented ref count by one permanently.
 - Fixed memory leaks when invalid parameters passed to the function.
-  * The LuaRED converter was failing silently without calling the `ResetAllocator` if parameter is of primitive type and passed value was not compatible.
+  * The LuaRED converter was failing silently without calling the `ResetAllocator` if parameter is of primitive type and passed value is not compatible.
 - Fixed memory leaks for function results and out parameters of certain types.
+- Fixed memory leaks when creating new objects.
 - Fixed memory leaks when setting object properties.
 - Added workaround to avoid excessive memory consumption when setting properties for the objects of certain types.
 - Reverted `Override()` to the previous behavior so when the handler fails, the original game function is not called. 
