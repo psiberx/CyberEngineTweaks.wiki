@@ -9,7 +9,8 @@
 - A static method can be called from an instance if the first parameter is of the same type. For example, `vec4:Length()` instead of `Vector4.Length(vec4)`.
 - The overloaded function is resolved based on passed parameters when called by its short name. For example, `StatusEffectHelper.HasStatusEffect(target, gamedataStatusEffectType.Overheat)`.
 - An object can be constructed implicitly by passing array of properties. For example, `Game.FindEntityByID({ hash = 1 })`.
-- Added `Game.GetSystemRequestsHandler()` alias as an alternative to singleton version.
+- Basic `Variant` type support. `ToVariant()` and `FromVariant()` are only applicable to classes.
+- New `Game.GetSystemRequestsHandler()` alias as an alternative to singleton version.
 
 ## Backward Compatibility
 
@@ -130,6 +131,19 @@ New API:
 ```lua
 print(gameGameVersion.Current == gameGameVersion.CP77_GoldMaster)
 print(gameGameVersion.Current == gameGameVersion.CP77_Patch_1_2_Hotfix2)
+```
+
+#### Variants
+
+```lua
+local message = SimpleScreenMessage.new({
+    message = "Test",
+    isShown = true
+})
+
+local blackboardDefs = Game.GetAllBlackboardDefs()
+local blackboardUI = Game.GetBlackboardSystem():Get(blackboardDefs.UI_Notifications)
+blackboardUI:SetVariant(blackboardDefs.UI_Notifications.OnscreenMessage, ToVariant(message), true)
 ```
 
 ## IDE Support
