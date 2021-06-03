@@ -8,7 +8,6 @@
 - Static methods are accessible from classes using the dot. For example, `ScriptedPuppet.IsDefeated(npc)`.
 - A static method can be called from an instance if the first parameter is of the same type. For example, `vec4:Length()` instead of `Vector4.Length(vec4)`.
 - The overloaded function is resolved based on passed parameters when called by its short name. For example, `StatusEffectHelper.HasStatusEffect(target, gamedataStatusEffectType.Overheat)`.
-- An object can be constructed implicitly by passing array of properties. For example, `Game.FindEntityByID({ hash = 1 })`.
 - Partial `Variant` type support. `ToVariant()` and `FromVariant()` are only applicable to classes.
 - New `Game.GetSystemRequestsHandler()` alias as an alternative to singleton version.
 
@@ -56,27 +55,6 @@ local mappinData = MappinData.new({
     variant = gamedataMappinVariant.FastTravelVariant,
     visibleThroughWalls = true,
 })
-```
-
-#### Implicit constructor
-
-Current API:
-
-```lua
-function getStash()
-    local stashId = NewObject("entEntityID")
-    stashId.hash = 16570246047455160070ULL
-
-    return Game.FindEntityByID(stashId)
-end
-```
-
-New API:
-
-```lua
-function getStash()
-    return Game.FindEntityByID({ hash = 16570246047455160070ULL })
-end 
 ```
 
 #### Scripted static call
