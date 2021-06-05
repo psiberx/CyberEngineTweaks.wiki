@@ -38,7 +38,7 @@ mappinData.variant = Enum.new("gamedataMappinVariant", "FastTravelVariant")
 mappinData.visibleThroughWalls = true
 ```
 
-New API using direct types and default constructor:
+New API:
 
 ```lua
 local mappinData = MappinData.new()
@@ -47,14 +47,25 @@ mappinData.variant = gamedataMappinVariant.FastTravelVariant
 mappinData.visibleThroughWalls = true
 ```
 
-New API using constructor with initialization:
+#### Constructor with initialization
+
+Current API:
 
 ```lua
-local mappinData = MappinData.new({
-    mappinType = "Mappins.DefaultStaticMappin",
-    variant = gamedataMappinVariant.FastTravelVariant,
-    visibleThroughWalls = true,
-})
+function getStash()
+    local stashId = NewObject("entEntityID")
+    stashId.hash = 16570246047455160070ULL
+
+    return Game.FindEntityByID(stashId)
+end
+```
+
+New API:
+
+```lua
+function getStash()
+    return Game.FindEntityByID(EntityID.new({ hash = 16570246047455160070ULL }))
+end 
 ```
 
 #### Scripted static call
